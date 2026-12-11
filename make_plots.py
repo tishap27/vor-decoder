@@ -25,6 +25,19 @@ for b in BEARINGS:
     decoded.append(mean)
 errs = [signed_err(d, b) for d, b in zip(decoded, BEARINGS)]
 
+# graph : true vs decoded 
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
+ax.plot([0, 360], [0, 360], "--", color="gray", label="Ideal")
+ax.plot(BEARINGS, decoded, "o", label="Decoded")
+ax.set_xlabel("True bearing (°)")
+ax.set_ylabel("Decoded bearing (°)")
+ax.set_title(f"True vs decoded bearing\n{NOTE}")
+ax.legend()
+ax.grid(alpha=0.3)
+fig.tight_layout()
+fig.savefig("images/vor_true_vs_decoded.png", dpi=200)
+plt.close(fig)
+
 #  graph : error per bearing 
 fig, ax = plt.subplots(figsize=(8, 4))
 bars = ax.bar([str(b) for b in BEARINGS], errs)
